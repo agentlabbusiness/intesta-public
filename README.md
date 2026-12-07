@@ -1,0 +1,59 @@
+# Intesta
+
+A business fact passport for people and AI agents. Publish business facts with
+their sources; readers can tell what was claimed, what was checked, and whether
+a fact is still current. Intesta can refuse when its evidence does not support
+an answer.
+
+| I want to… | Start here |
+|---|---|
+| Register a business for free | [Start free](https://intesta.io/cabinet?plan=free) |
+| Browse existing public passports | [Registry](https://intesta.io/registry) |
+| Connect an application or agent | [Developer guide](https://intesta.io/developers) |
+| Install the open-source MCP connector | [intesta-mcp](https://github.com/agentlabbusiness/intesta-mcp) |
+| Understand evidence and refusals | [Response contract](https://intesta.io/docs) |
+
+Free business onboarding uses a code sent to your email. Register a domain
+to create an A0 claim. Prove control to reach A1; A1 verifies domain control,
+not the truth of every fact in a passport. Self-service A0 drafts are not
+public before A1; separately sourced public records can have an A0 claim.
+See [plans and limits](https://intesta.io/pricing).
+
+![Intesta homepage on a phone](docs/images/intesta-home-mobile.png)
+
+## Test a read without an account
+
+```sh
+curl -fsS https://intesta.io/api/v1/entities/intesta.io/facts
+curl -fsS 'https://intesta.io/api/v1/check-trust/intesta.io?purpose=data_share'
+curl -fsS https://intesta.io/api/v1/trust-ladder
+```
+
+Public reads do not require a key. For keyed use, start with
+[Agent Free](https://intesta.io/cabinet?plan=agent_free). To connect a compatible
+MCP client, use `https://intesta.io/mcp` (Streamable HTTP), or install the
+[local stdio connector](https://github.com/agentlabbusiness/intesta-mcp).
+See the [current quotas and HTTP routes](https://intesta.io/developers).
+Check entity verification and the source, evidence status and freshness of
+each individual fact separately. HTTP 200 does not mean evidence was found.
+
+## Examples and benchmarks
+
+- [SmoozyPool](https://intesta.io/e/smoozypool.es) is a public mining-pool
+  data example, currently A0. Its source lists separate configurations for
+  SOLO and PPLNS. Do not treat this example as proof of control or as
+  a single payout scheme per coin.
+- [August case study](https://intesta.io/benchmark): one pool, ten questions,
+  same scored accuracy in both arms (9/10), different failure modes.
+- [September RAG benchmark](https://intesta.io/benchmark-rag): dated
+  comparison with downloadable JSONL and explicit limitations.
+  The reported numbers apply to that benchmark, not to all businesses.
+
+## Read more
+
+- [Business quickstart and sharing a badge](docs/business-quickstart.md)
+- [HTTP and MCP integration guide](docs/developer-quickstart.md)
+- [Benchmark evidence and limitations](docs/benchmarks.md)
+
+Product documentation only. This repository does not contain Intesta's
+private service code, credentials or production configuration.
