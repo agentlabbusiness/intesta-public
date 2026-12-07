@@ -19,7 +19,21 @@ not the truth of every fact in a passport. Self-service A0 drafts are not
 public before A1; separately sourced public records can have an A0 claim.
 See [plans and limits](https://intesta.io/pricing).
 
-![Intesta homepage on a phone](docs/images/intesta-home-mobile.png)
+## Screenshots
+
+### Homepage on mobile
+
+[![Intesta mobile homepage with Start free, Try the API and GitHub docs](docs/images/intesta-home-mobile.png)](https://intesta.io/)
+
+### Business plan picker
+
+[![Intesta business plan picker showing domain verification and the public fact passport](docs/images/intesta-free-plan.png)](https://intesta.io/pricing)
+
+### Developer guide on desktop
+
+[![Intesta developer guide showing the public HTTP API and MCP](docs/images/intesta-developer-guide.png)](https://intesta.io/developers)
+
+These are screenshots of public pages. Follow each image to open its live page.
 
 ## Test a read without an account
 
@@ -40,9 +54,9 @@ each individual fact separately. HTTP 200 does not mean evidence was found.
 ## Examples and benchmarks
 
 - [SmoozyPool](https://intesta.io/e/smoozypool.es) is a public mining-pool
-  data example, currently A0. Its source lists separate configurations for
-  SOLO and PPLNS. Do not treat this example as proof of control or as
-  a single payout scheme per coin.
+  data example. The public passport showed **A1 domain control** on 7 December 2026;
+  that does not verify each fact. Its source lists separate configurations for
+  SOLO and PPLNS, not one payout scheme per coin.
 - [August case study](https://intesta.io/benchmark): one pool, ten questions,
   same scored accuracy in both arms (9/10), different failure modes.
 - [September RAG benchmark](https://intesta.io/benchmark-rag): dated
