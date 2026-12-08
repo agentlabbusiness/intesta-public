@@ -11,6 +11,7 @@ an answer.
 | Browse existing public passports | [Registry](https://intesta.io/registry) |
 | Connect an application or agent | [Developer guide](https://intesta.io/developers) |
 | Install the open-source MCP connector | [intesta-mcp](https://github.com/agentlabbusiness/intesta-mcp) |
+| Connect an n8n workflow | [n8n integration guide](docs/n8n.md) |
 | Understand evidence and refusals | [Response contract](https://intesta.io/docs) |
 
 Free business onboarding uses a code sent to your email. Register a domain
@@ -51,6 +52,10 @@ See the [current quotas and HTTP routes](https://intesta.io/developers).
 Check entity verification and the source, evidence status and freshness of
 each individual fact separately. HTTP 200 does not mean evidence was found.
 
+## Intesta integrates with n8n
+
+Use the built-in HTTP Request node today. The [importable workflow](examples/n8n/facts-or-review.json) separates fresh fact results, cases for review, and request failures. It does not need the dedicated community package. See [setup and current availability](docs/n8n.md).
+
 ## Examples and benchmarks
 
 - [SmoozyPool](https://intesta.io/e/smoozypool.es) is a public mining-pool
@@ -67,6 +72,7 @@ each individual fact separately. HTTP 200 does not mean evidence was found.
 
 - [Business quickstart and sharing a badge](docs/business-quickstart.md)
 - [HTTP and MCP integration guide](docs/developer-quickstart.md)
+- [n8n workflow and routing guide](docs/n8n.md)
 - [Benchmark evidence and limitations](docs/benchmarks.md)
 
 Product documentation only. This repository does not contain Intesta's

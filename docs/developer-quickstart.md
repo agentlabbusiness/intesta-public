@@ -19,3 +19,20 @@ To verify a published signature, use the public key and canonical contract
 described in [Intesta's agent guide](https://intesta.io/llms.txt). A valid
 signature protects provenance and integrity of the response, not the
 truth of an owner claim or third-party source.
+
+## Native MCP argument names
+
+Use `entity_domain` in native MCP `ask` and `get_passport`, for example
+`{"entity_domain":"intesta.io","question":"What business facts are published?"}`
+for `ask`. Discover the current parameter schemas with MCP `tools/list`;
+do not assume every tool uses the same key. The HTTP routes above still use
+the domain in the URL. Use MCP `get_passport` when you need the full public
+passport: do not infer a production HTTP full-passport route from a local
+release candidate.
+
+## Intesta integrates with n8n
+
+Start with the [importable built-in-node workflow](../examples/n8n/facts-or-review.json)
+and [n8n setup and routing guide](n8n.md). Check structured outcomes, not
+explanatory prose. A 200 response can still be a refusal; a network or HTTP
+failure is a separate branch, not an evidence verdict.

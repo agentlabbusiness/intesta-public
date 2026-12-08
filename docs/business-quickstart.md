@@ -19,7 +19,7 @@ Use the [trust ladder](https://intesta.io/api/v1/trust-ladder) and the currently
 - **Unknown or stale:** show not checked or expired. Do not silently use a saved green badge.
 
 Illustration: the [SmoozyPool passport](https://intesta.io/e/smoozypool.es)
-currently shows public facts at A0. The mining operator's source contains
+showed **A1 domain control** on December 8, 2026. A1 does not verify each fact. The mining operator's source contains
 separate configuration IDs, such as `zeph` for PPLNS and `zeph-solo` for
 SOLO. Report those as separate configurations, not as one payout scheme.
 An automatic badge on another site is a separate integration.

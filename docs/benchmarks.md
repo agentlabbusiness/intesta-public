@@ -1,26 +1,32 @@
-# Benchmark evidence
+# Intesta benchmark evidence
 
-These are dated studies, not product-wide accuracy or performance guarantees.
+These historical comparisons are not current production measurements, general accuracy guarantees or independent audits.
 
-## August 18: one mining-pool case study
+| Study | Finding | What can be reproduced publicly |
+|---|---|---|
+| [August 2026: MCP versus scraping](https://intesta.io/benchmark) | Both arms answered 9 of 10 questions correctly. Scraping gave one incorrect value; MCP returned not-found once. | Published method and totals; no complete replay bundle. |
+| [September 2026: evidence-gated retrieval versus RAG](https://intesta.io/benchmark-rag) | Across the same 44 labeled questions, Intesta's pre-scored `wrong` count was 26 in run 1 and 3 in run 4. Correct answers remained at 14. | Download published JSONL and recount its verdict labels. No new model execution. |
 
-[Study and method](https://intesta.io/benchmark). One pool, 10 questions,
-9 correct in each arm. The site-only scraper made one numerical error, while
-the MCP arm returned not-found once. The passport and reference snapshot
-both drew on the pool API, whereas the scrape arm was limited to HTML/JS.
-Only network time was recorded comparably; full MCP elapsed time was not
-measured. There is no public complete August replay package linked.
+## September: independently recount the published labels
 
-## September: scoped RAG comparison
+| File | Arm | Correct | Refused | Wrong | Stale served as current |
+|---|---|---:|---:|---:|---:|
+| Run 1 | Intesta | 14 | 4 | 26 | 0 |
+| Run 4 | Intesta | 14 | 27 | 3 | 0 |
+| Run 1 and run 4 (each) | RAG | 15 | 19 | 0 | 10 |
 
-[Method, limitations and raw JSONL](https://intesta.io/benchmark-rag).
-The reported confidently-wrong count for Intesta went from 26 to 3 across
-the same 44 questions. Run 4 still had three incorrect outcomes. The RAG
-arm had zero entries labeled `wrong`, with ten distinct
-`stale_served` entries. These are separate metrics.
+The two arms have different error categories: `wrong` and `stale_served` are not merged. More refusals are not more correct answers. Run 3 is labeled contaminated by the study and excluded here. The August scraper had access to HTML/JS only, while the passport and ground truth drew on the pool API. August network timings are not end-to-end timings.
 
-Run the included [scoring check](../examples/recount-rag.py) to recount the
-published files. This is a reproduction of the published counts, not a
-rerun of the models or an independent audit. A general benchmark would need
-multiple unrelated verticals, frozen comparable inputs, a held-out test
-set, pinned model versions and matched end-to-end timing.
+From this repository root, with Python 3 and an internet connection:
+
+```sh
+python3 examples/recount-rag.py
+```
+
+The script verifies the two raw JSONL snapshots by SHA-256, checks 44 records per run and the same ordered questions and reference labels, then prints counts from existing verdicts. It does not judge answers, rerun models, call n8n or modify Intesta. Files: [run 1](https://intesta.io/benchmark-rag/data/run1.jsonl) and [run 4](https://intesta.io/benchmark-rag/data/run4.jsonl). Public data and counts were checked again on 8 December 2026.
+
+## External Recency Gate comparison
+
+**External artifacts pending; no results.** The original v1.1.0 frozen-clock workflow, case definitions and fixture/assertion bundle were not available for a replay. Intesta's internal regression results do not stand in for the external benchmark; no result is reported for T09 or T11.
+
+For a broader comparison, publish a held-out set across unrelated domains, freeze equivalent inputs and model versions, report refusals and stale answers separately, and record comparable end-to-end timings.
