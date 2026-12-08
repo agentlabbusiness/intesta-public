@@ -18,7 +18,7 @@
       "typeVersion": 4.2,
       "parameters": {
         "method": "POST",
-        "url": "https://intesta.io/api/v1/entities/smoozypool.es/ask",
+        "url": "https://fixture.example/api/v1/entities/example.test/ask",
         "sendBody": true,
         "contentType": "json",
         "specifyBody": "json",

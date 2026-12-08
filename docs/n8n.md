@@ -3,7 +3,7 @@
 ## Start with built-in nodes
 
 1. Download [Facts or review](../examples/n8n/facts-or-review.json) using GitHub’s download control, then import it from file in n8n.
-2. Open **Ask Intesta**. It posts an example question to the public `smoozypool.es` passport; no key is included. Only send prompts suitable for a public endpoint.
+2. Open **Ask Intesta**. It is inactive on import and defaults to the reserved address `fixture.example`, so a manual run will not query a production passport. No key is included.
 3. Before executing, replace the endpoint with a test fixture or use a passport you operate and expect to receive notifications for. An unanswered live public question can create an owner-cabinet entry and trigger an Intesta email. For testing refusal routing without notifying an owner, use a test endpoint returning `{"outcome":"refused_not_attested","refused":true,"stale":false,"facts":[]}`. It should route to **Review fact result**.
 
 | Branch | What it means |
