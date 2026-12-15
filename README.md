@@ -54,7 +54,9 @@ each individual fact separately. HTTP 200 does not mean evidence was found.
 
 ## Intesta integrates with n8n
 
-Use the built-in HTTP Request node today. The [importable workflow](examples/n8n/facts-or-review.json) separates fresh fact results, cases for review, and request failures. It does not need the dedicated community package. See [setup and current availability](docs/n8n.md). The optional [Intesta community node 0.1.2](https://www.npmjs.com/package/n8n-nodes-intesta/v/0.1.2) is published on npm with GitHub build provenance; The package has not been officially verified by n8n.
+Use the built-in HTTP Request node today. The [importable workflow](examples/n8n/facts-or-review.json) separates fresh fact results, cases for review, and request failures. It does not need the dedicated community package. See [setup and current availability](docs/n8n.md).
+
+**Approved by n8n.** n8n approved version 0.1.4. The [package is available on npm](https://www.npmjs.com/package/n8n-nodes-intesta) for self-hosted n8n. The public listing and in-editor installation on n8n Cloud are pending n8n’s rollout.
 
 ## Examples and benchmarks
 
