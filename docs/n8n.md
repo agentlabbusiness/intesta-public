@@ -25,3 +25,6 @@ An n8n version with Streamable HTTP support can connect its [MCP Client Tool](ht
 On self-hosted n8n, go to **Settings → Community nodes → Install** and enter `n8n-nodes-intesta`. The node provides Search, Get Facts, Get Passport and Ask without Intesta credentials. The community node uses REST for all four operations. Get Passport calls `GET /api/v1/entities/{domain}/passport` and returns the signed public passport when available; the node does not independently verify the signature. The built-in routes above remain available without this package.
 
 [Source and usage](https://github.com/agentlabbusiness/n8n-nodes-intesta) · [Publication record](https://github.com/agentlabbusiness/n8n-nodes-intesta/actions/runs/48512133815).
+
+
+If you gate an automated step with Intesta’s separate HTTP/MCP `check_trust` operation, follow the [signed decision validation rules](trust-decision-validation.md). The dedicated community node does not expose a `check_trust` operation.
