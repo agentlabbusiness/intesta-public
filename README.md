@@ -79,3 +79,6 @@ Use the built-in HTTP Request node today. The [importable workflow](examples/n8n
 
 Product documentation only. This repository does not contain Intesta's
 private service code, credentials or production configuration.
+
+
+For HTTP and MCP consumers that use `check_trust` to gate an automated step, follow the [signed decision validation rules](docs/trust-decision-validation.md).
