@@ -4,15 +4,17 @@
 
 1. Download [Facts or review](../examples/n8n/facts-or-review.json) using GitHub’s download control, then import it from file in n8n.
 2. Open **Ask Intesta**. It is inactive on import and defaults to the reserved address `fixture.example`, so a manual run will not query a production passport. No key is included.
-3. Before executing, replace the endpoint with a test fixture or use a passport you operate and expect to receive notifications for. An unanswered live public question can create an owner-cabinet entry and trigger an Intesta email. For testing refusal routing without notifying an owner, use a test endpoint returning `{"outcome":"refused_not_attested","refused":true,"stale":false,"facts":[]}`. It should route to **Review fact result**.
+3. Before executing, replace the endpoint with a test fixture or use a passport you operate and expect to receive notifications for. An unanswered live public question can create an owner-cabinet entry and trigger an Intesta email. For testing refusal routing without notifying an owner, use a test endpoint returning `{"outcome":"refused_not_attested","reason":"no_matching_fact","refused":true,"stale":false,"facts":[],"answer":null}`. It should route to **Review fact result**.
 
 | Branch | What it means |
 |---|---|
 | Use facts | Intesta returned a fresh supported answer under the example's evidence-class filter. Review the evidence class and source before relying on it; `owner_claimed` does not mean independently verified. |
-| Review fact result | The service responded, but the result was refused, stale, unsupported or did not match the evidence filter. A refusal does not establish that the claim is false. |
+| Review fact result | The service responded, but the result was refused, stale, unsupported or did not match the evidence filter. `no_matching_fact` means no eligible visible match, not that the claim is false or that no nonpublic record exists. |
 | Report request failure | HTTP or transport failure, including a timeout. Do not treat it as an attestation verdict. |
 
 To adapt it, edit the domain in the URL and the JSON body `{"question":"…","channel":"agent"}` in [HTTP Request](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/). Keep the 15-second timeout and separate error output, and review the [API response contract](https://intesta.io/docs). For decisions requiring independent evidence, tighten the branch to the evidence class your policy requires; never infer authority from an HTTP status or domain-control level.
+
+Ask returns eligible, visible facts under the applicable freshness policy. Inspect each fact’s `evidence_class` / `attestation_status`: `auto_collected`, `owner_claimed`, `document_backed`, or `independently_verified`. The built-in example routes `auto_collected` to review even when the API returns `answered`. An `answered` outcome, A1+, freshness, or a valid signature alone does not establish independent verification of a specific fact.
 
 ## Connect over MCP
 
