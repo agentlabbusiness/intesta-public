@@ -14,7 +14,7 @@
 
 To adapt it, edit the domain in the URL and the JSON body `{"question":"…","channel":"agent"}` in [HTTP Request](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/). Keep the 15-second timeout and separate error output, and review the [API response contract](https://intesta.io/docs). For decisions requiring independent evidence, tighten the branch to the evidence class your policy requires; never infer authority from an HTTP status or domain-control level.
 
-Ask returns eligible, visible facts under the applicable freshness policy. Inspect each fact’s `evidence_class` / `attestation_status`: `auto_collected`, `owner_claimed`, `document_backed`, or `independently_verified`. The built-in example routes `auto_collected` to review even when the API returns `answered`. An `answered` outcome, A1+, freshness, or a valid signature alone does not establish independent verification of a specific fact.
+Ask returns eligible, visible facts under the applicable freshness policy. Inspect each fact’s `evidence_class` / `attestation_status`: `auto_collected`, `owner_claimed`, `document_backed`, or `independently_verified`. The built-in example routes `auto_collected` to review even when the API returns `answered`. An `answered` outcome, A1+, freshness, or a valid signature alone does not establish independent verification of a specific fact. Treat observation freshness, answer availability and independent evidence verification as separate checks; see the [isolated T09/T11 results](benchmarks.md#external-recency-gate-comparison).
 
 ## Connect over MCP
 

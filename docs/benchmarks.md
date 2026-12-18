@@ -27,6 +27,18 @@ The script verifies the two raw JSONL snapshots by SHA-256, checks 44 records pe
 
 ## External Recency Gate comparison
 
-**External artifacts pending; no results.** The original v1.1.0 frozen-clock workflow, case definitions and fixture/assertion bundle were not available for a replay. Intesta's internal regression results do not stand in for the external benchmark; no result is reported for T09 or T11.
+**17 December 2026: original fixtures reviewed; isolated Intesta results.** We reviewed all 22 original Recency Gate v1.1.0 fixtures and their assertions. The frozen-clock observation ages below were checked against an independent reference model. The Intesta outcomes were observed in the pinned answer engine with synthetic in-memory storage and, for T09 and T11, in-process HTTP and MCP handlers. The original expectations are preserved. The tested Intesta answer-engine revision was `20684bbfbf5ecf4ec53ee067bd918ce2ca8744c2`. Evidence reference: *Intesta × Recency Gate v1.1.0 — Final T09/T11 Contract Validation*, 17 December 2026 (internal report; restricted fixtures not distributed).
+
+| Case | Frozen-clock age | Original v1.1.0 Intesta expectation | Isolated Intesta result |
+|---|---:|---|---|
+| T09: public automatically collected fact | 1,800 seconds (fresh) | `REFUSED_NOT_ATTESTED` | **Divergence:** `answered`; the returned fact had both `evidence_class` and `attestation_status` set to `auto_collected`. |
+| T11: organization exists, matching fact absent | 36,000 seconds (fresh observation) | `REFUSED_NOT_ATTESTED` | `refused_not_attested`, reason `no_matching_fact`, `facts: []`, `answer: null`. |
+| Private T09 control (not an original fixture) | 1,800 seconds | Not applicable | Same refusal, reason, empty facts and null answer as T11. It does not disclose whether a private matching record exists. |
+
+The isolated logistics freshness check and the reference model both classified observations aged 86,399 and 86,400 seconds as fresh, and 86,401 seconds as stale. This is a boundary check for the tested logistics case, not a universal freshness budget.
+
+Observation freshness, answer availability and independent evidence verification are separate. A fresh observation can still yield no accessible answer. An `answered` outcome means an eligible, visible matching fact was returned; it does not establish independent verification. See the [HTTP/MCP quickstart](developer-quickstart.md) and [n8n routing guide](n8n.md) for what clients should check.
+
+**Limits:** This was not a full external benchmark reproduction or independent external validation of Intesta. The original n8n workflow and Apify Actor were not executed. Real PostgreSQL reproduction and end-to-end HTTP/MCP network tests remain unproven; in-process handler results are not network evidence. No comparative performance or general superiority was measured. The third-party fixtures are not redistributed here.
 
 For a broader comparison, publish a held-out set across unrelated domains, freeze equivalent inputs and model versions, report refusals and stale answers separately, and record comparable end-to-end timings.

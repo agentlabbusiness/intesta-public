@@ -20,6 +20,12 @@ described in [Intesta's agent guide](https://intesta.io/llms.txt). A valid
 signature protects provenance and integrity of the response, not the
 truth of an owner claim or third-party source.
 
+## Interpret an Ask response
+
+For either HTTP or MCP, treat observation freshness, answer availability and independent evidence verification as separate checks. An `answered` outcome means an eligible, visible matching fact was returned under the applicable policy. Inspect each fact's `evidence_class` and `attestation_status`: `auto_collected`, `owner_claimed`, `document_backed`, or `independently_verified`. An answer, A1+, freshness or a valid signature alone does not establish independent verification of that fact.
+
+`no_matching_fact` means no eligible matching fact is available to the caller. It does not disclose whether an otherwise matching nonpublic record exists. See the [isolated T09/T11 results](benchmarks.md#external-recency-gate-comparison).
+
 ## Native MCP argument names
 
 Use `entity_domain` in native MCP `ask` and `get_passport`, for example
